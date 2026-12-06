@@ -194,11 +194,14 @@ filament_diameter: 1.75
 max_extrude_only_distance: 150
 max_extrude_cross_section: 60
 heater_pin: extruder_mcu:PB7
-sensor_type: my_thermistor_e
-pullup_resistor: 11500
+# The Zero toolhead's sensor is a PT1000 on a 10k pull-up. Sovol's table on
+# 11500 reads 3-11 C high at print temperatures. For Sovol's reading back:
+# sensor_type: my_thermistor_e and pullup_resistor: 11500.
+sensor_type: PT1000
+pullup_resistor: 10000
 sensor_pin: extruder_mcu:PA5
 min_temp: 0
-max_temp: 355
+max_temp: 344
 max_power: 1.0
 min_extrude_temp: 150
 pressure_advance: 0.025
